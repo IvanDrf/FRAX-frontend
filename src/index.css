@@ -8,7 +8,7 @@
     --hover-red: #A50D25;
     --hover-light: #E0E0E0;
     --tab-h: 72px;
-    --frame-width: 1120px;
+    --frame-width: 430px;
     --frax-radius: 50px;
 }
 
@@ -950,30 +950,8 @@ button:disabled { opacity: .6; cursor: wait; }
     .tab-panel { padding-inline: 4px; gap: 2px; }
     .tab-button { padding-inline: 2px; }
     .page-title { font-size: 18px; }
-}
-
-@media (min-width: 640px) {
-    .factors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card-image { height: 180px; }
-    .tabbed-page:has(.minio-block), .tabbed-page:has(.auth-form) {
-        max-width: 720px;
-        margin-inline: auto;
-    }
-    form:has(.minio-block) {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 20px;
-    }
-    form:has(.minio-block) > :not(.minio-block) { grid-column: 1 / -1; }
-    .feed-video { object-fit: contain; }
-    .data-layer { max-width: 760px; }
-}
-
-@media (min-width: 960px) {
-    .factors-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .card-image { height: 200px; }
-    .tab-button { font-size: 12px; }
-    .minio-preview { height: 220px; }
+    .minio-preview { height: 130px; }
+    .file-field-custom { padding-inline: 8px; gap: 6px; }
 }
 
 @media (max-height: 480px) {

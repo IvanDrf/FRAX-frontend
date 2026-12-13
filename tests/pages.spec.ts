@@ -14,8 +14,14 @@ test('Mock PWA, адаптивность, сохранение фильтра и
   await expect(cards).toHaveCount(6)
   await page.screenshot({path: `test-results/01-catalog.png`})
 
-  for (const [width, columns] of [[320, 1], [390, 2], [768, 3], [1120, 4]]) {
+  for (const [width, columns] of [[320, 1], [390, 2], [430, 2], [768, 2], [1120, 2]]) {
     await page.setViewportSize({width, height: 844})
+    for (const selector of ['.phone-frame', '.tab-panel']) {
+      const rect = await page.locator(selector).boundingBox()
+      expect(rect?.width).toBe(Math.min(width, 430))
+      expect(rect?.x).toBeCloseTo((width - Math.min(width, 430)) / 2)
+    }
+
     const grid = page.locator('.factors-grid')
     expect(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(columns)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
