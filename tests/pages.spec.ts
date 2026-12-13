@@ -10,6 +10,12 @@ test('Mock PWA, адаптивность, сохранение фильтра и
   })
 
   await page.goto(baseURL!)
+  const nav = page.getByRole('navigation')
+  await expect(nav.locator('.tab-button')).toHaveText(['Лента', 'Добавление', 'Каталог', 'Вход'])
+  await expect(nav.getByRole('button', {name: 'Добавление'})).toBeDisabled()
+  await expect(nav.getByRole('button', {name: 'Вход'})).toBeDisabled()
+  await expect(nav.getByRole('link')).toHaveText(['Лента', 'Каталог'])
+
   const cards = page.locator('.factor-card')
   await expect(cards).toHaveCount(6)
   await page.screenshot({path: `test-results/01-catalog.png`})
@@ -34,6 +40,8 @@ test('Mock PWA, адаптивность, сохранение фильтра и
   await page.screenshot({path: `test-results/04-filter.png`})
   await cards.first().click()
   await expect(page.locator('.factor-title')).toHaveText('Курение')
+  await expect(page.getByLabel('Поставить лайк')).toBeDisabled()
+  await expect(page.locator('.likes-count')).toBeVisible()
   await page.screenshot({path: `test-results/05-details.png`})
   await page.goBack()
   await expect(page.getByRole('slider')).toHaveValue('1.4')
