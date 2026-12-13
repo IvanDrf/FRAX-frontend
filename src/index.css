@@ -931,3 +931,21 @@ video.minio-preview {
 .interest-mark:not(.liked):hover svg { fill: white; }
 button:disabled { opacity: .6; cursor: wait; }
 .nav-error { position: absolute; bottom: 100%; left: 0; right: 0; padding: 12px; font-size: 12px; }
+
+.catalog-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.catalog-pagination .next-button {
+    margin: 0;
+    padding-inline: 16px;
+}
+
+.catalog-pagination button:disabled {
+    opacity: 0.5;
+}

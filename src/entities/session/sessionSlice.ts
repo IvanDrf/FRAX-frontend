@@ -23,5 +23,6 @@ const slice = createSlice({
         },
     },
 });
+
 export const {authStarted, loggedIn, loggedOut, authFailed} = slice.actions;
 export const sessionReducer = slice.reducer;

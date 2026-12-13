@@ -11,12 +11,14 @@ export class RiskFactorsService {
     /**
      * Get Risk Factors
      * @param riskFactorWeight
+     * @param page
      * @param sessionId
      * @returns any Successful Response
      * @throws ApiError
      */
     public static getRiskFactors(
         riskFactorWeight?: (number | null),
+        page?: (number | null),
         sessionId?: (string | null),
     ): CancelablePromise<any> {
         return __request(OpenAPI, {
@@ -27,6 +29,7 @@ export class RiskFactorsService {
             },
             query: {
                 'risk_factor_weight': riskFactorWeight,
+                'page': page,
             },
             errors: {
                 422: `Validation Error`,

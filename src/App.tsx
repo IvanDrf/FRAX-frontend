@@ -4,10 +4,25 @@ import { CatalogPage } from './pages/CatalogPage'
 import { ReelsPage } from './pages/ReelsPage'
 import { AddPage } from './pages/AddPage'
 import { AuthPage } from './pages/AuthPage'
-import { useBusy } from './app/hooks'
+import { useEffect, useRef } from 'react'
+import { RiskFactorsService } from './shared/api/generated'
+import { useAppSelector, useBusy } from './app/hooks'
 
 function App() {
   const busy = useBusy()
+  const username = useAppSelector(s => s.session.username)
+  const initialized = useRef<string | null | undefined>(undefined)
+
+  useEffect(() => {
+    if (initialized.current === username) return
+    initialized.current = username
+
+    // The reels route already loads its first card on mount.
+    if (!window.location.pathname.startsWith('/reels')) {
+      void RiskFactorsService.getRiskFactorReel().catch(() => undefined)
+    }
+  }, [username])
+
   return (
     <BrowserRouter>
       <div className="phone-frame">

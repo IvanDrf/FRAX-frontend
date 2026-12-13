@@ -5,6 +5,7 @@ import * as thunks from "./riskFactorThunks";
 
 type State = {
     items: RiskFactor[];
+    hasMore: boolean;
     reel: RiskFactor | null;
     draft: RiskFactor | null;
     catalogMock: boolean;
@@ -26,6 +27,7 @@ const operations = [
 
 const initialState: State = {
     items: [],
+    hasMore: false,
     reel: null,
     draft: null,
     catalogMock: false,
@@ -53,6 +55,7 @@ const slice = createSlice({
             .addCase(thunks.fetchRiskFactors.fulfilled, (state, action) => {
                 if (state.catalogRequest !== action.meta.requestId) return;
                 state.items = action.payload.items;
+                state.hasMore = action.payload.hasMore;
                 state.catalogMock = action.payload.mock;
             })
             .addCase(thunks.fetchRiskFactorReel.fulfilled, (state, action) => {

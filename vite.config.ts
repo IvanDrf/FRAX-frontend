@@ -6,11 +6,11 @@ export default defineConfig(({mode}) => {
     return {
         plugins: [react()],
         server: {
-            port: 3000,
+            port: Number(env.FRONTEND_PORT),
             proxy: {
-                "/api": {target: env.API_PROXY_TARGET || "http://127.0.0.1:8080", changeOrigin: true},
+                "/api": {target: env.API_PROXY_TARGET, changeOrigin: true},
                 "/s3": {
-                    target: env.S3_PROXY_TARGET || "http://127.0.0.1:9000",
+                    target: env.S3_PROXY_TARGET,
                     changeOrigin: true,
                     rewrite: (path) => path.replace(/^\/s3/, ""),
                 },

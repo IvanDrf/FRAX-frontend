@@ -9,16 +9,18 @@ import type {RiskFactor} from "../../types";
 
 type Config = {state: RootState; rejectValue: string};
 
-export const fetchRiskFactors = createAsyncThunk<{items: RiskFactor[]; mock: boolean}, number, Config>(
+export const fetchRiskFactors = createAsyncThunk<{items: RiskFactor[]; mock: boolean; hasMore: boolean}, {weight: number; page: number}, Config>(
     "riskFactors/fetchRiskFactors",
-    async (weight: number, {getState, rejectWithValue}) => {
+    async ({weight, page}, {getState, rejectWithValue}) => {
         try {
-            const data: unknown = await RiskFactorsService.getRiskFactors(weight || undefined);
-            if (!Array.isArray(data)) throw new Error("Некорректный список факторов");
-            return {items: data.map(toRiskFactor), mock: false};
+            const data = await RiskFactorsService.getRiskFactors(weight || undefined, page);
+
+            if (!Array.isArray(data?.items)) throw new Error("Некорректный список факторов");
+
+            return {items: data.items.map(toRiskFactor), hasMore: data.has_more === true, mock: false};
         } catch (error) {
             if (!getState().session.username && isUnavailable(error))
-                return {items: RISK_FACTORS.filter((f) => !weight || f.weight > weight), mock: true};
+                return {items: RISK_FACTORS.filter((f) => !weight || f.weight > weight), hasMore: false, mock: true};
             return rejectWithValue(errorMessage(error));
         }
     },
