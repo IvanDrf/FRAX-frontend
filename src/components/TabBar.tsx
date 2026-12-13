@@ -1,3 +1,4 @@
+import { mockOnly } from '../mode'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAppDispatch, useAppSelector } from '../app/hooks'
@@ -35,13 +36,13 @@ export const TabBar = () => {
         Лента
       </Link>
 
-      <Link to={username ? "/add" : "/auth"} className={`tab-button${location.pathname === "/add" ? " active" : ""}`}>
+      {!mockOnly && <Link to={username ? "/add" : "/auth"} className={`tab-button${location.pathname === "/add" ? " active" : ""}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 8v8M8 12h8" />
         </svg>
         Добавление
-      </Link>
+      </Link>}
 
       <Link className={`tab-button${isCatalog ? ' active' : ''}`} to="/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -53,7 +54,7 @@ export const TabBar = () => {
         Каталог
       </Link>
 
-      {username ? <button type="button" className="tab-button" onClick={() => void logout()} title={`Вы вошли как ${username}`}>
+      {!mockOnly && (username ? <button type="button" className="tab-button" onClick={() => void logout()} title={`Вы вошли как ${username}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3H3v18h6M14 7l5 5-5 5M7 12h12" /></svg>
         Выход
       </button> : <Link className={`tab-button${isAuth ? ' active' : ''}`} to="/auth">
@@ -61,7 +62,7 @@ export const TabBar = () => {
           <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
         </svg>
         Вход
-      </Link>}
+      </Link>)}
     </nav>
   )
 }

@@ -1,10 +1,11 @@
+import {mockOnly} from "../mode";
 import {useNavigate, useParams} from "react-router-dom";
 import {useEffect, useRef} from "react";
 import {useAppDispatch, useAppSelector} from "../app/hooks";
 import {fetchRiskFactorReel, toggleRiskFactorLike} from "../entities/risk-factor/riskFactorThunks";
 import {mediaUrl} from "../shared/lib/media";
 
-const DEFAULT_VIDEO = "/default.mp4";
+const DEFAULT_VIDEO = import.meta.env.BASE_URL + "default.mp4";
 
 export const ReelsPage = () => {
     const {id} = useParams();
@@ -68,6 +69,7 @@ export const ReelsPage = () => {
                 <button
                     type="button"
                     className={`interest-mark${factor.is_liked ? " liked" : ""}`}
+                    disabled={mockOnly}
                     aria-pressed={factor.is_liked}
                     aria-label={factor.is_liked ? "Снять лайк" : "Поставить лайк"}
                     onClick={() =>

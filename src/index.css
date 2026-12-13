@@ -8,6 +8,7 @@
     --hover-red: #A50D25;
     --hover-light: #E0E0E0;
     --tab-h: 72px;
+    --frame-width: 1120px;
     --frax-radius: 50px;
 }
 
@@ -26,7 +27,7 @@ body {
 
 .phone-frame {
     width: 100%;
-    max-width: 430px;
+    max-width: var(--frame-width);
     min-height: 100vh;
     margin: 0 auto;
     background: var(--frax-bg);
@@ -40,7 +41,7 @@ body {
     bottom: 0;
     transform: translateX(-50%);
     width: 100%;
-    max-width: 430px;
+    max-width: var(--frame-width);
     height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
     padding: 8px 12px env(safe-area-inset-bottom, 0px);
     background: var(--frax-white);
@@ -931,3 +932,51 @@ video.minio-preview {
 .interest-mark:not(.liked):hover svg { fill: white; }
 button:disabled { opacity: .6; cursor: wait; }
 .nav-error { position: absolute; bottom: 100%; left: 0; right: 0; padding: 12px; font-size: 12px; }
+
+.feed-screen {
+    height: 100dvh;
+}
+
+.factor-card, .tab-button, .minio-block {
+    min-width: 0;
+}
+
+.factor-title, .card-body, .file-name {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 359px) {
+    .factors-grid { grid-template-columns: 1fr; }
+    .tab-panel { padding-inline: 4px; gap: 2px; }
+    .tab-button { padding-inline: 2px; }
+    .page-title { font-size: 18px; }
+}
+
+@media (min-width: 640px) {
+    .factors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card-image { height: 180px; }
+    .tabbed-page:has(.minio-block), .tabbed-page:has(.auth-form) {
+        max-width: 720px;
+        margin-inline: auto;
+    }
+    form:has(.minio-block) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+    }
+    form:has(.minio-block) > :not(.minio-block) { grid-column: 1 / -1; }
+    .feed-video { object-fit: contain; }
+    .data-layer { max-width: 760px; }
+}
+
+@media (min-width: 960px) {
+    .factors-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card-image { height: 200px; }
+    .tab-button { font-size: 12px; }
+    .minio-preview { height: 220px; }
+}
+
+@media (max-height: 480px) {
+    .action-row { gap: 4px; bottom: calc(var(--tab-h) + 4px); }
+    .data-layer { max-height: calc(100dvh - var(--tab-h) - 54px); overflow-y: auto; }
+}

@@ -6,7 +6,7 @@ import { fetchRiskFactors, deleteRiskFactor } from '../entities/risk-factor/risk
 import { weightChanged } from '../features/risk-factor-filter/filterSlice'
 import { mediaUrl } from '../shared/lib/media'
 
-const DEFAULT_IMAGE = '/default.png'
+const DEFAULT_IMAGE = import.meta.env.BASE_URL + 'default.png'
 
 export const CatalogPage = () => {
   const dispatch = useAppDispatch()

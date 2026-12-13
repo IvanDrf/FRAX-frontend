@@ -1,3 +1,4 @@
+import {mockOnly} from "../../mode";
 import {createAsyncThunk} from "@reduxjs/toolkit";
 import {RiskFactorsService} from "../../shared/api/generated";
 import "../../shared/api/config";
@@ -12,13 +13,16 @@ type Config = {state: RootState; rejectValue: string};
 export const fetchRiskFactors = createAsyncThunk<{items: RiskFactor[]; mock: boolean}, number, Config>(
     "riskFactors/fetchRiskFactors",
     async (weight: number, {getState, rejectWithValue}) => {
+        const catalog = () => ({items: RISK_FACTORS.filter((f) => !weight || f.weight > weight), mock: true});
+        if (mockOnly) return catalog();
+
         try {
             const data: unknown = await RiskFactorsService.getRiskFactors(weight || undefined);
             if (!Array.isArray(data)) throw new Error("Некорректный список факторов");
             return {items: data.map(toRiskFactor), mock: false};
         } catch (error) {
             if (!getState().session.username && isUnavailable(error))
-                return {items: RISK_FACTORS.filter((f) => !weight || f.weight > weight), mock: true};
+                return catalog();
             return rejectWithValue(errorMessage(error));
         }
     },
@@ -27,6 +31,15 @@ export const fetchRiskFactors = createAsyncThunk<{items: RiskFactor[]; mock: boo
 export const fetchRiskFactorReel = createAsyncThunk<{factor: RiskFactor | null; mock: boolean}, {id?: number; next?: boolean}, Config>(
     "riskFactors/fetchRiskFactorReel",
     async ({id, next = false}: {id?: number; next?: boolean}, {getState, rejectWithValue}) => {
+        const reel = () => {
+            const index = id === undefined ? 0 : RISK_FACTORS.findIndex((f) => f.id === id);
+            const factor = index < 0 ? null : RISK_FACTORS[(index + Number(next)) % RISK_FACTORS.length];
+
+            return {factor, mock: true};
+        };
+
+        if (mockOnly) return reel();
+
         try {
             const data: unknown = await RiskFactorsService.getRiskFactorReel(id, next);
             return {factor: toRiskFactor(data), mock: false};
@@ -36,8 +49,7 @@ export const fetchRiskFactorReel = createAsyncThunk<{factor: RiskFactor | null; 
             }
 
             if (!getState().session.username && isUnavailable(error)) {
-                const index = id === undefined ? 0 : RISK_FACTORS.findIndex((f) => f.id === id);
-                return {factor: index < 0 ? null : RISK_FACTORS[(index + (next ? 1 : 0)) % RISK_FACTORS.length], mock: true};
+                return reel();
             }
 
             return rejectWithValue(errorMessage(error));

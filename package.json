@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "codegen": "node scripts/generate-api.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "cert": "bash scripts/cert.sh",
+    "build:pages": "tsc -b && vite build --mode pages",
+    "lan": "npm run build && vite preview"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.14.0",
@@ -33,9 +36,11 @@
     "openapi-typescript-codegen": "^0.31.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.2",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-precaching": "^7.4.1",
+    "workbox-range-requests": "^7.4.1",
+    "workbox-routing": "^7.4.1"
   },
-  "overrides": {
-    "minimatch": "^11.0.1"
-  }
+  "overrides": {}
 }
