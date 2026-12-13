@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/FRAX-frontend/sw.js', { scope: '/FRAX-frontend/' })})}
